@@ -603,6 +603,18 @@ p {
     }
 }
 
+/* TikTok Specific Grid */
+.tiktok-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    max-width: 900px;
+    margin: 40px auto 0;
+}
+
+.tiktok-grid .video-card {
+    max-width: 320px;
+    margin: 0 auto;
+}
+
 /* Album/Video Section */
 .video-container {
     max-width: 1000px;
@@ -617,6 +629,11 @@ p {
     border-radius: 12px;
     border: 1px solid var(--primary-color);
     background: #000;
+}
+
+.video-wrapper.vertical {
+    padding-bottom: 177.77%;
+    /* 9:16 Aspect Ratio */
 }
 
 .video-wrapper iframe,
@@ -641,15 +658,31 @@ p {
     border-radius: 15px;
     overflow: hidden;
     border: 1px solid rgba(212, 175, 55, 0.2);
-    transition: var(--transition);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     padding: 10px;
-    /* Added slight padding inside the card */
+    position: relative;
+    z-index: 1;
 }
 
 .video-card:hover {
     transform: translateY(-5px);
     border-color: var(--primary-color);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* التكبير عند الضغط أو البدء في المشاهدة */
+.video-card:focus-within {
+    transform: scale(1.1);
+    z-index: 100;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.4);
+    border-color: var(--primary-color);
+}
+
+@media (max-width: 768px) {
+    .video-card:focus-within {
+        transform: scale(1.03);
+        /* تكبير بسيط في الموبايل لمنع الخروج عن الشاشة */
+    }
 }
 
 .album-section {
